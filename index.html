@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Phurin Sangthong</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Prompt:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 1. SETTINGS & COLORS --- */
+        :root {
+            --primary: #FF6B6B;      /* ส้มพีช */
+            --secondary: #4ECDC4;    /* ฟ้าเขียว */
+            --dark: #2D3436;         /* เทาเข้มเกือบดำ */
+            --light: #FFFFFF;
+            --glass: rgba(255, 255, 255, 0.7); /* สีทำกระจกฝ้า */
+            --glass-border: rgba(255, 255, 255, 0.5);
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--dark);
+            background-color: #f7f9fc;
+            overflow-x: hidden; /* ซ่อนแกนแนวนอน */
+        }
+
+        /* --- 2. BACKGROUND LAYERS (ชั้นหลังสุด) --- */
+        .background-layer {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            /* ลายตาราง Engineering Grid */
+            background-image: 
+                linear-gradient(rgba(78, 205, 196, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(78, 205, 196, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* ก้อนกลมๆ ลอยไปมา (Floating Blobs) */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.6;
+            animation: float 10s infinite ease-in-out alternate;
+        }
+        .blob-1 { width: 400px; height: 400px; background: var(--primary); top: -100px; left: -100px; }
+        .blob-2 { width: 300px; height: 300px; background: var(--secondary); bottom: 10%; right: -50px; animation-delay: -5s; }
+        .blob-3 { width: 200px; height: 200px; background: #FFE66D; top: 40%; left: 20%; animation-duration: 15s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(30px, 50px); }
+        }
+
+        /* --- 3. LAYOUT & SECTIONS --- */
+        nav {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            box-sizing: border-box;
+        }
+
+        .logo { font-weight: 800; font-size: 1.5rem; color: var(--primary); letter-spacing: 2px; }
+        
+        /* ปุ่มเมนูแบบแคปซูล */
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            margin-left: 30px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { background: var(--secondary); color: white; }
+
+        section {
+            min-height: 80vh; /* แต่ละหน้าจอสูงเกือบเต็มจอ */
+            padding: 100px 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* --- 4. HERO SECTION (หน้าแรก) --- */
+        .hero-content {
+            text-align: center;
+            position: relative;
+        }
+
+        .big-profile-pic {
+            width: 200px; height: 200px;
+            border-radius: 50%;
+            border: 8px solid white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            margin: 0 auto 30px;
+            background: var(--secondary);
+            font-size: 5rem;
+            display: flex; align-items: center; justify-content: center;
+            animation: popUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin: 0;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+
+        .code-subtitle {
+            font-family: 'Courier Prime', monospace;
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-top: 15px;
+            background: rgba(255,255,255,0.5);
+            padding: 5px 15px;
+            border-radius: 5px;
+            display: inline-block;
+        }
+
+        /* --- 5. CARDS 3D LAYER (ส่วนเนื้อหา) --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        /* ตัวการ์ดที่มีลูกเล่น 3D */
+        .glass-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.1s; /* ความลื่นไหลตอนขยับ */
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* เลเยอร์ข้างในการ์ดที่จะลอยขึ้นมา */
+        .card-content {
+            transform: translateZ(20px); /* ดันเนื้อหาให้ลอยออกมาจากพื้นหลังการ์ด */
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            position: relative;
+            margin-bottom: 40px;
+        }
+        h2::before {
+            content: ''; position: absolute; left: 0; bottom: -10px;
+            width: 60px; height: 6px; background: var(--primary); border-radius: 3px;
+        }
+
+        .skill-bar-container {
+            background: rgba(0,0,0,0.05);
+            border-radius: 10px;
+            height: 15px;
+            margin-top: 5px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .skill-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            border-radius: 10px;
+            width: 0%; /* เริ่มต้นที่ 0 เดี๋ยว JS จะมาเติม */
+            transition: width 1.5s ease-out;
+        }
+
+        /* --- 6. TIMELINE --- */
+        .timeline-box {
+            border-left: 4px solid var(--secondary);
+            padding-left: 25px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        .timeline-box::before {
+            content: '';
+            position: absolute; left: -12px; top: 0;
+            width: 20px; height: 20px;
+            background: white; border: 4px solid var(--primary);
+            border-radius: 50%;
+        }
+
+        .badge {
+            background: var(--primary);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+
+        /* --- 7. FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: var(--dark);
+            color: white;
+        }
+
+        /* Responsive มือถือ */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            section { padding: 60px 20px; }
+            nav { justify-content: center; }
+            .nav-links { display: none; } /* ซ่อนเมนูบนมือถือเพื่อให้สะอาดตา */
+            .grid-container { grid-template-columns: 1fr; }
+        }
+
+        /* Animations */
+        @keyframes popUp {
+            0% { transform: scale(0); } 80% { transform: scale(1.1); } 100% { transform: scale(1); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="background-layer">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <nav>
+        <div class="logo">PORTFOLIO.</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section id="home">
+        <div class="hero-content">
+            <div class="big-profile-pic">
+                <img src="WIN_20250606_17_01_49_Pro.jpg"style="width:100%; height:100%; border-radius:50%; object-fit:cover;" >
+</div>
+            </div>
+            
+            <h1 class="hero-title">PURIN SANGTHONG</h1>
+            <div class="code-subtitle">
+                &lt; Engineering Student @KMITL /&gt;
+            </div>
+            
+            <h3 id="typing-effect" style="color: #7f8c8d; font-weight: 400; height: 30px;"></h3>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>ABOUT ME & SKILLS</h2>
+        <div class="grid-container">
+            
+            <div class="glass-card tilt-card">
+                <div class="card-content">
+                    <h3>👤 WHO AM I?</h3>
+                    <p>สวัสดีครับ ผมชื่อ <strong>"ไตเติ้ล"</strong></p>
+                    <p>
+                        นักศึกษาคณะวิศวกรรมศาสตร์ สจล. ผู้หลงใหลในการแก้ปัญหาด้วยเทคโนโลยี ชอบเรียนรู้สิ่งใหม่ๆ และสนุกกับการลงมือทำจริง
+                    </p>
+                    <hr style="border:0; border-top:1px dashed #ccc; margin: 20px 0;">
+                    <p><strong>📍 Location:</strong> Ladkrabang, Bangkok</p>
+                    <p><strong>🎂 Age:</strong> 2X Years Old</p>
+                </div>
+            </div>
+
+            <div class="glass-card tilt-card">
+                <div class="card-content">
+                    <h3>⚡ TECHNICAL SKILLS</h3>
+                    
+                    <div>Coding (Python / C)</div>
+                    <div class="skill-bar-container"><div class="skill-bar-fill" style="width: 85%"></div></div>
+
+                    <div>Engineering Design (CAD)</div>
+                    <div class="skill-bar-container"><div class="skill-bar-fill" style="width: 75%"></div></div>
+
+                    <div>Problem Solving</div>
+                    <div class="skill-bar-container"><div class="skill-bar-fill" style="width: 90%"></div></div>
+
+                    <div>Teamwork & Leadership</div>
+                    <div class="skill-bar-container"><div class="skill-bar-fill" style="width: 80%"></div></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2>MY JOURNEY</h2>
+        
+        <div class="grid-container">
+            <div class="glass-card tilt-card">
+                <div class="card-content">
+                    <h3>🎓 EDUCATION</h3>
+                    
+                    <div class="timeline-box">
+                        <span class="badge">NOW</span>
+                        <h4>Bachelor of Engineering</h4>
+                        <p>KMITL (King Mongkut's Institute of Technology Ladkrabang)</p>
+                        <p style="font-size:0.9rem; color:#666;">GPAX: X.XX (กำลังศึกษา)</p>
+                    </div>
+
+                    <div class="timeline-box">
+                        <span class="badge">20XX - 20XX</span>
+                        <h4>High School</h4>
+                        <p>โรงเรียน... (สายวิทย์-คณิต)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card tilt-card">
+                <div class="card-content">
+                    <h3>🚀 EXPERIENCE & PROJECTS</h3>
+                    
+                    <div class="timeline-box">
+                        <span class="badge">INTERNSHIP / PROJECT</span>
+                        <h4>ชื่อโปรเจกต์ หรือ ตำแหน่งฝึกงาน</h4>
+                        <ul>
+                            <li>รายละเอียดงานที่ทำ 1...</li>
+                            <li>เครื่องมือที่ใช้ (Arduino, AutoCAD, etc.)...</li>
+                            <li>ผลลัพธ์ที่ได้...</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="timeline-box">
+                        <span class="badge">ACTIVITY</span>
+                        <h4>กิจกรรมในคณะ/มหาวิทยาลัย</h4>
+                        <p>เช่น สตาฟค่ายวิศวะ, กรรมการนักศึกษา</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="min-height: 50vh;">
+        <div class="glass-card tilt-card" style="text-align: center; max-width: 600px; margin: 0 auto;">
+            <div class="card-content">
+                <h2>LET'S CONNECT!</h2>
+                <p>พร้อมร่วมงานและเรียนรู้สิ่งใหม่ๆ ติดต่อผมได้ที่</p>
+                
+                <div style="font-size: 1.2rem; margin: 20px 0;">
+                    <p>📞 08X-XXX-XXXX</p>
+                    <p>📧 email@address.com</p>
+                </div>
+
+                <a href="#" style="background: var(--dark); color: white; padding: 15px 30px; text-decoration: none; border-radius: 30px; display: inline-block; transition: 0.3s;">
+                    Download Resume PDF
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2024 Purin Sangthong. Designed with 💻 & ☕</p>
+    </footer>
+
+    <script>
+        // 1. Typing Effect (พิมพ์ตัวอักษรทีละตัว)
+        const text = "Ready to build the future.";
+        let i = 0;
+        function typeWriter() {
+            if (i < text.length) {
+                document.getElementById("typing-effect").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 100);
+            }
+        }
+        window.onload = typeWriter;
+
+        // 2. 3D Tilt Effect (เอียงการ์ดตามเมาส์)
+        const cards = document.querySelectorAll('.tilt-card');
+
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                // คำนวณองศาการเอียง
+                const rotateX = ((y - centerY) / centerY) * -10; // เอียงแนวตั้ง
+                const rotateY = ((x - centerX) / centerX) * 10;  // เอียงแนวนอน
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+            });
+
+            // เมื่อเมาส์ออก ให้กลับมาตรงเหมือนเดิม
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
